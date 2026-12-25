@@ -1,0 +1,61 @@
+name: SlopBeGone
+options:
+  bundleIdPrefix: dev.intentmesh
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+packages:
+  SlopEngine:
+    path: ..
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  SlopBeGone:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+        excludes:
+          - AppIcon.icon
+          - Fonts
+      - path: Sources/Fonts
+        type: folder
+        buildPhase: resources
+      # The Liquid Glass icon (Icon Composer document, scripts/icon.py).
+      - path: Sources/AppIcon.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: SlopEngine
+        product: SlopEngine
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Slop Be Gone
+        CFBundleName: Slop Be Gone
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSHumanReadableCopyright: "© 2026 Intent Mesh LLC"
+        LSMinimumSystemVersion: "14.0"
+        ATSApplicationFontsPath: Fonts
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.intentmesh.slopbegone
+        PRODUCT_NAME: Slop Be Gone
+        # Signed for this Mac only, so anyone can build it without an Apple account.
+        # macOS may ask again for folder access after a rebuild. To avoid that, sign
+        # with your own team: DEVELOPMENT_TEAM=XXXXXXXXXX scripts/build.sh
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
